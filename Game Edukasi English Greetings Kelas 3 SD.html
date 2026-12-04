@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Greetings Kelas 3 SD - Menarik Garis &amp; Drag and Drop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <style>
+    /* Pengaturan font utama dan font judul ramah anak */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #eff8ff 0%, #f0fdf4 52%, #fefce8 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-kid {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Animasi lembut saat muncul feedback dan bintang */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    /* Mencegah scroll halaman saat menarik garis atau drag pada layar sentuh */
+    .touch-lock {
+      touch-action: none;
+    }
+
+    /* Gaya tombol interaktif yang jelas dan nyaman disentuh */
+    .btn-3d {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+
+    /* Garis penghubung SVG */
+    .connector-line {
+      stroke-linecap: round;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Utama Aplikasi -->
+  <header class="w-full bg-white/95 backdrop-blur border-b-2 border-sky-100 shadow-sm sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Judul & Identitas Kelas -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <!-- Ikon Buku & Sapaan -->
+          <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M8 7h8"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-kid text-lg sm:text-2xl font-bold text-slate-800 truncate">
+              English Greetings
+            </h1>
+            <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+              Kelas 3 SD
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium truncate">
+            Belajar sapaan bahasa Inggris lewat gambar realistis &amp; permainan seru
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Bintang Skor & Suara -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Counter Bintang -->
+        <div id="star-badge" class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 text-amber-800 px-3 sm:px-4 py-1.5 rounded-2xl shadow-xs font-extrabold text-sm sm:text-base">
+          <svg class="w-5 h-5 text-amber-500 fill-amber-400 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.25l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.15l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z"/>
+          </svg>
+          <span id="total-stars">0</span>
+          <span class="hidden sm:inline text-xs font-bold text-amber-700">Bintang</span>
+        </div>
+
+        <!-- Tombol Toggle Efek Suara -->
+        <button id="toggle-sound-btn" type="button" onclick="toggleSound()" aria-label="Aktifkan atau matikan efek suara"
+          class="btn-3d flex items-center gap-1.5 px-3 py-2 rounded-2xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm cursor-pointer">
+          <span id="sound-icon-wrap" class="flex items-center">
+            <!-- Diisi dinamis lewat JS -->
+          </span>
+          <span id="sound-label" class="hidden md:inline">Suara: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigasi Tab Mode Permainan -->
+  <nav class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6" aria-label="Mode Permainan">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-2 rounded-3xl border-2 border-slate-200/80 shadow-sm">
+      <button id="tab-match" type="button" onclick="switchMode('match')"
+        class="btn-3d flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl font-kid text-base sm:text-lg font-semibold cursor-pointer bg-sky-600 text-white shadow-md">
+        <!-- Ikon Garis Penghubung -->
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="5" cy="7" r="2.5"></circle>
+          <circle cx="19" cy="17" r="2.5"></circle>
+          <path d="M7.5 7.5c4.5 0 4.5 9 9 9"></path>
+        </svg>
+        <span>1. Menarik Garis (Sejajar)</span>
+      </button>
+
+      <button id="tab-drag" type="button" onclick="switchMode('drag')"
+        class="btn-3d flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl font-kid text-base sm:text-lg font-semibold cursor-pointer bg-transparent text-slate-700 hover:bg-slate-100">
+        <!-- Ikon Drag & Drop -->
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="8" height="7" rx="1.5"></rect>
+          <rect x="13" y="13" width="8" height="7" rx="1.5" stroke-dasharray="2.5 2"></rect>
+          <path d="M12 7.5h4.5l-1.5-1.5M16.5 7.5L15 9"></path>
+        </svg>
+        <span>2. Drag &amp; Drop Gambar</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Kotak Pesan / Notifikasi Ramah Anak (Pengganti alert/confirm) -->
+  <div id="toast-banner" class="max-w-6xl w-full mx-auto px-3 sm:px-6 mt-3 hidden">
+    <div id="toast-inner" class="animate-pop flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <span id="toast-icon" class="shrink-0"></span>
+        <span id="toast-text"></span>
+      </div>
+      <button type="button" onclick="hideToast()" aria-label="Tutup pesan" class="px-2 py-0.5 rounded-lg hover:bg-black/5 font-extrabold cursor-pointer">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: MENARIK GARIS (TULISAN KIRI SEJAJAR DENGAN GAMBAR KANAN)    -->
+    <!-- ===================================================================== -->
+    <section id="section-match" class="space-y-4 sm:space-y-5">
+      <!-- Banner Petunjuk Mode 1 -->
+      <div class="bg-white rounded-3xl border-2 border-sky-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">
+            <span>MODE 1 • TATA LETAK SEJAJAR KIRI &amp; KANAN</span>
+          </div>
+          <h2 class="font-kid text-xl sm:text-2xl font-bold text-slate-800">
+            Tarik Garis dari Sapaan (Kiri) ke Gambar Realistis (Kanan)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Cara bermain:</strong> Seret garis dari titik/kotak sapaan di sebelah <strong>kiri</strong> menuju gambar yang sesuai di sebelah <strong>kanan</strong> (atau <strong>klik sapaan lalu klik gambar</strong>). Tulisan dan gambar disusun sejajar agar mudah dibaca!
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Mode 1 -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="clearAllMatchLines()"
+            class="btn-3d px-4 py-2.5 rounded-2xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm cursor-pointer">
+            Hapus Garis
+          </button>
+          <button type="button" onclick="newMatchRound()"
+            class="btn-3d px-4 py-2.5 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm cursor-pointer">
+            Soal Baru
+          </button>
+          <button id="btn-check-match" type="button" onclick="checkMatchAnswers()"
+            class="btn-3d px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md cursor-pointer">
+            Cek Jawaban ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Permainan Menarik Garis Sejajar -->
+      <div id="match-board-wrapper" class="relative bg-white rounded-3xl border-2 border-slate-200 p-3 sm:p-6 shadow-sm overflow-hidden">
+        <!-- SVG Overlay Garis Penghubung -->
+        <svg id="match-svg-layer" class="pointer-events-none absolute inset-0 w-full h-full z-10" aria-hidden="true"></svg>
+
+        <!-- Judul Kolom Sejajar -->
+        <div class="grid grid-cols-12 gap-2 sm:gap-6 mb-3 sm:mb-4 text-center font-kid text-sm sm:text-lg font-bold text-slate-700 relative z-20">
+          <div class="col-span-6 sm:col-span-5 bg-sky-50 border border-sky-200 py-2 rounded-2xl">
+            Tulisan Sapaan (Kiri)
+          </div>
+          <div class="hidden sm:flex sm:col-span-2 items-center justify-center text-xs font-sans font-bold text-slate-400 uppercase tracking-wider">
+            Garis
+          </div>
+          <div class="col-span-6 sm:col-span-5 bg-emerald-50 border border-emerald-200 py-2 rounded-2xl">
+            Gambar Realistis (Kanan)
+          </div>
+        </div>
+
+        <!-- Baris-baris Sejajar: Setiap baris punya 1 Sapaan di Kiri dan 1 Gambar di Kanan (TIDAK ditumpuk atas-bawah) -->
+        <div id="match-rows-container" class="space-y-3 sm:space-y-4 relative z-20">
+          <!-- Diisi otomatis lewat JavaScript -->
+        </div>
+      </div>
+
+      <!-- Kotak Hasil / Umpan Balik Mode 1 -->
+      <div id="match-result-box" class="hidden rounded-3xl border-2 p-4 sm:p-5 bg-white shadow-sm animate-pop"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: DRAG & DROP GAMBAR                                            -->
+    <!-- ===================================================================== -->
+    <section id="section-drag" class="hidden space-y-4 sm:space-y-5">
+      <!-- Banner Petunjuk Mode 2 -->
+      <div class="bg-white rounded-3xl border-2 border-indigo-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">
+            <span>MODE 2 • DRAG &amp; DROP GAMBAR</span>
+          </div>
+          <h2 class="font-kid text-xl sm:text-2xl font-bold text-slate-800">
+            Seret Kartu Sapaan ke Gambar Situasi yang Tepat!
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Cara bermain:</strong> Seret (<em>drag</em>) kartu kata sapaan di bawah ke kotak gambar realistis yang cocok, atau <strong>klik kartu sapaan lalu klik gambarnya</strong>.
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Mode 2 -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="resetDragRound()"
+            class="btn-3d px-4 py-2.5 rounded-2xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm cursor-pointer">
+            Ulangi
+          </button>
+          <button type="button" onclick="newDragRound()"
+            class="btn-3d px-4 py-2.5 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm cursor-pointer">
+            Acak Gambar
+          </button>
+          <button id="btn-check-drag" type="button" onclick="checkDragAnswers()"
+            class="btn-3d px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-md cursor-pointer">
+            Cek Jawaban ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Bank Kartu Sapaan yang Bisa Di-Drag atau Di-Klik -->
+      <div class="bg-white rounded-3xl border-2 border-indigo-200/90 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="font-kid text-base sm:text-lg font-bold text-slate-800">
+            Pilihan Kartu Sapaan (Seret atau Klik):
+          </h3>
+          <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+            Ketuk kartu lalu ketuk gambar juga bisa!
+          </span>
+        </div>
+        <div id="drag-bank-container" class="flex flex-wrap gap-2.5 sm:gap-3 min-h-[58px] p-2 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200">
+          <!-- Diisi otomatis lewat JavaScript -->
+        </div>
+      </div>
+
+      <!-- Grid Target Gambar Realistis (Tata letak horizontal rapi: gambar jelas di atas area drop sapaan) -->
+      <div id="drag-targets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Diisi otomatis lewat JavaScript -->
+      </div>
+
+      <!-- Kotak Hasil / Umpan Balik Mode 2 -->
+      <div id="drag-result-box" class="hidden rounded-3xl border-2 p-4 sm:p-5 bg-white shadow-sm animate-pop"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer Edukatif Ringkas -->
+  <footer class="max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 text-center text-xs sm:text-sm text-slate-500 font-medium">
+    Media Pembelajaran Bahasa Inggris Kelas 3 SD • Materi: <em>Greetings</em> (Sapaan Sehari-hari)
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. DATA MATERI GREETINGS & ILUSTRASI REALISTIS (SVG DETAIL)
+       ========================================================================= */
+    const GREETINGS_DATA = [
+      {
+        id: 'morning',
+        phrase: 'Good morning',
+        meaning: 'Selamat pagi',
+        timeHint: 'Pagi hari • Matahari terbit & embun pagi',
+        tip: 'Diucapkan saat pagi hari hingga sekitar pukul 11.59 siang.',
+        scene: renderMorningScene
+      },
+      {
+        id: 'afternoon',
+        phrase: 'Good afternoon',
+        meaning: 'Selamat siang / sore',
+        timeHint: 'Siang hingga sore • Matahari cerah di atas',
+        tip: 'Diucapkan mulai sekitar pukul 12.00 siang sampai menjelang senja.',
+        scene: renderAfternoonScene
+      },
+      {
+        id: 'evening',
+        phrase: 'Good evening',
+        meaning: 'Selamat petang / malam',
+        timeHint: 'Senja / petang • Langit jingga & lampu menyala',
+        tip: 'Diucapkan saat matahari terbenam hingga malam hari ketika bertemu.',
+        scene: renderEveningScene
+      },
+      {
+        id: 'night',
+        phrase: 'Good night',
+        meaning: 'Selamat tidur',
+        timeHint: 'Malam larut • Bulan sabit, bintang & siap tidur',
+        tip: 'Diucapkan saat berpamitan untuk tidur pada malam hari.',
+        scene: renderNightScene
+      },
+      {
+        id: 'hello',
+        phrase: 'Hello / Hi',
+        meaning: 'Halo / Hai',
+        timeHint: 'Kapan saja • Melambaikan tangan ramah',
+        tip: 'Sapaan ramah dan umum yang bisa dipakai kapan saja kepada teman atau guru.',
+        scene: renderHelloScene
+      },
+      {
+        id: 'nice_to_meet_you',
+        phrase: 'Nice to meet you',
+        meaning: 'Senang bertemu denganmu',
+        timeHint: 'Pertemuan pertama • Berkenalan & tersenyum',
+        tip: 'Diucapkan ketika pertama kali berkenalan dengan teman baru.',
+        scene: renderMeetScene
+      }
+    ];
+
+    /**
+     * Menghasilkan ilustrasi SVG realistis bernuansa fotografi/pencahayaan alami
+     * untuk setiap situasi sapaan (viewBox 400x230).
+     */
+    function renderMorningScene() {
+      return `
+        <svg viewBox="0 0 400 230" class="w-full h-full object-cover block" role="img" aria-label="Pemandangan pagi hari realistis dengan matahari terbit, embun, dan rumah">
+          <defs>
+            <linearGradient id="skyMorning" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#fef08a"/>
+            </linearGradient>
+            <radialGradient id="sunMorning" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#fde047"/>
+              <stop offset="80%" stop-color="#fb923c" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="grassMorning" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80"/>
+              <stop offset="100%" stop-color="#15803d"/>
+            </linearGradient>
+          </defs>
+          <!-- Langit pagi -->
+          <rect width="400" height="165" fill="url(#skyMorning)"/>
+          <!-- Cahaya matahari pagi -->
+          <circle cx="295" cy="82" r="78" fill="url(#sunMorning)"/>
+          <circle cx="295" cy="82" r="24" fill="#fef08a" stroke="#facc15" stroke-width="2"/>
+          <!-- Awan lembut -->
+          <g fill="#ffffff" opacity="0.88">
+            <ellipse cx="105" cy="54" rx="34" ry="12"/>
+            <ellipse cx="92" cy="48" rx="18" ry="12"/>
+            <ellipse cx="120" cy="49" rx="16" ry="11"/>
+          </g>
+          <!-- Bukit kejauhan -->
+          <path d="M0 148 Q95 110 205 144 T400 132 L400 175 L0 175 Z" fill="#86efac" opacity="0.85"/>
+          <!-- Tanah & rumput segar -->
+          <rect y="152" width="400" height="78" fill="url(#grassMorning)"/>
+          <!-- Jalan setapak -->
+          <path d="M120 230 Q145 185 162 156 L186 156 Q178 190 165 230 Z" fill="#e2e8f0" opacity="0.92"/>
+          <!-- Rumah cerah pagi hari -->
+          <g transform="translate(52, 86)">
+            <rect x="8" y="34" width="76" height="46" rx="3" fill="#fffbeb" stroke="#cbd5e1" stroke-width="1.5"/>
+            <polygon points="0,36 46,6 92,36" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+            <rect x="38" y="48" width="16" height="32" rx="2" fill="#92400e"/>
+            <rect x="16" y="46" width="15" height="14" rx="2" fill="#7dd3fc" stroke="#475569" stroke-width="1.2"/>
+            <rect x="61" y="46" width="15" height="14" rx="2" fill="#7dd3fc" stroke="#475569" stroke-width="1.2"/>
+          </g>
+          <!-- Pohon rindang -->
+          <g transform="translate(225, 96)">
+            <rect x="16" y="34" width="10" height="30" fill="#78350f"/>
+            <circle cx="21" cy="24" r="22" fill="#16a34a"/>
+            <circle cx="9" cy="29" r="14" fill="#22c55e"/>
+            <circle cx="33" cy="29" r="14" fill="#22c55e"/>
+          </g>
+          <!-- Butiran embun pagi berkilau -->
+          <circle cx="70" cy="186" r="2.5" fill="#e0f2fe"/>
+          <circle cx="260" cy="194" r="2.5" fill="#e0f2fe"/>
+          <circle cx="335" cy="178" r="2" fill="#e0f2fe"/>
+        </svg>
+      `;
+    }
+
+    function renderAfternoonScene() {
+      return `
+        <svg viewBox="0 0 400 230" class="w-full h-full object-cover block" role="img" aria-label="Pemandangan siang hari cerah dengan matahari tinggi dan pepohonan hijau">
+          <defs>
+            <linearGradient id="skyAfternoon" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="70%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+            <linearGradient id="groundAfternoon" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#166534"/>
+            </linearGradient>
+          </defs>
+          <!-- Langit biru terik siang -->
+          <rect width="400" height="156" fill="url(#skyAfternoon)"/>
+          <!-- Matahari tinggi di tengah atas -->
+          <circle cx="205" cy="42" r="46" fill="#fef08a" opacity="0.35"/>
+          <circle cx="205" cy="42" r="23" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+          <!-- Sinar terang ke bawah -->
+          <polygon points="185,62 225,62 260,156 150,156" fill="#fef9c3" opacity="0.16"/>
+          <!-- Awan putih cerah -->
+          <g fill="#ffffff" opacity="0.95">
+            <ellipse cx="78" cy="52" rx="30" ry="11"/>
+            <ellipse cx="66" cy="47" rx="16" ry="11"/>
+            <ellipse cx="322" cy="60" rx="32" ry="11"/>
+            <ellipse cx="310" cy="55" rx="17" ry="11"/>
+          </g>
+          <!-- Halaman hijau luas -->
+          <rect y="150" width="400" height="80" fill="url(#groundAfternoon)"/>
+          <!-- Bayangan tajam di bawah pohon saat siang -->
+          <ellipse cx="105" cy="186" rx="36" ry="9" fill="#052e16" opacity="0.32"/>
+          <ellipse cx="305" cy="184" rx="40" ry="10" fill="#052e16" opacity="0.32"/>
+          <!-- Pohon kiri -->
+          <g transform="translate(82, 92)">
+            <rect x="18" y="38" width="11" height="46" fill="#78350f"/>
+            <circle cx="23" cy="26" r="25" fill="#15803d"/>
+            <circle cx="10" cy="31" r="16" fill="#16a34a"/>
+            <circle cx="37" cy="31" r="16" fill="#16a34a"/>
+          </g>
+          <!-- Pohon kanan -->
+          <g transform="translate(280, 88)">
+            <rect x="19" y="40" width="12" height="48" fill="#78350f"/>
+            <circle cx="25" cy="26" r="27" fill="#15803d"/>
+            <circle cx="11" cy="32" r="17" fill="#16a34a"/>
+            <circle cx="39" cy="32" r="17" fill="#16a34a"/>
+          </g>
+          <!-- Bangku taman -->
+          <g transform="translate(168, 166)">
+            <rect x="0" y="6" width="64" height="6" rx="2" fill="#b45309"/>
+            <rect x="0" y="14" width="64" height="5" rx="2" fill="#92400e"/>
+            <rect x="8" y="19" width="5" height="12" fill="#334155"/>
+            <rect x="51" y="19" width="5" height="12" fill="#334155"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderEveningScene() {
+      return `
+        <svg viewBox="0 0 400 230" class="w-full h-full object-cover block" role="img" aria-label="Pemandangan petang atau senja realistis dengan langit jingga dan lampu rumah menyala">
+          <defs>
+            <linearGradient id="skyEvening" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#312e81"/>
+              <stop offset="42%" stop-color="#be185d"/>
+              <stop offset="78%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#fde047"/>
+            </linearGradient>
+            <linearGradient id="groundEvening" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <!-- Langit senja jingga-ungu -->
+          <rect width="400" height="162" fill="url(#skyEvening)"/>
+          <!-- Matahari terbenam di garis cakrawala -->
+          <circle cx="200" cy="154" r="44" fill="#fb923c" opacity="0.4"/>
+          <circle cx="200" cy="154" r="28" fill="#fed7aa"/>
+          <!-- Awan senja -->
+          <ellipse cx="95" cy="72" rx="38" ry="10" fill="#fda4af" opacity="0.65"/>
+          <ellipse cx="310" cy="64" rx="42" ry="11" fill="#fdba74" opacity="0.65"/>
+          <!-- Siluet bukit & tanah -->
+          <path d="M0 154 Q110 132 200 156 T400 148 L400 230 L0 230 Z" fill="url(#groundEvening)"/>
+          <!-- Rumah dengan jendela hangat menyala -->
+          <g transform="translate(64, 108)">
+            <rect x="6" y="26" width="74" height="44" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+            <polygon points="0,28 43,4 86,28" fill="#0f172a"/>
+            <rect x="16" y="38" width="16" height="14" rx="2" fill="#fde047"/>
+            <rect x="52" y="38" width="16" height="14" rx="2" fill="#fde047"/>
+            <!-- Cahaya hangat di depan rumah -->
+            <ellipse cx="24" cy="66" rx="14" ry="4" fill="#facc15" opacity="0.35"/>
+            <ellipse cx="60" cy="66" rx="14" ry="4" fill="#facc15" opacity="0.35"/>
+          </g>
+          <!-- Tiang lampu jalan menyala -->
+          <g transform="translate(275, 92)">
+            <rect x="8" y="14" width="4" height="68" fill="#475569"/>
+            <path d="M4 14 L16 14 L13 7 L7 7 Z" fill="#fef08a"/>
+            <circle cx="10" cy="12" r="18" fill="#fde047" opacity="0.28"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderNightScene() {
+      return `
+        <svg viewBox="0 0 400 230" class="w-full h-full object-cover block" role="img" aria-label="Pemandangan malam hari realistis dengan bulan sabit, bintang, dan kamar tidur tenang">
+          <defs>
+            <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#090d16"/>
+              <stop offset="65%" stop-color="#172554"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </linearGradient>
+          </defs>
+          <!-- Langit malam gelap tenang -->
+          <rect width="400" height="230" fill="url(#skyNight)"/>
+          <!-- Bintang-bintang -->
+          <g fill="#fef9c3">
+            <circle cx="48" cy="36" r="1.8"/>
+            <circle cx="96" cy="64" r="1.3"/>
+            <circle cx="148" cy="32" r="2"/>
+            <circle cx="192" cy="54" r="1.4"/>
+            <circle cx="244" cy="38" r="1.7"/>
+            <circle cx="356" cy="52" r="1.8"/>
+            <circle cx="372" cy="96" r="1.3"/>
+          </g>
+          <!-- Bulan sabit bercahaya -->
+          <g transform="translate(302, 52)">
+            <circle cx="0" cy="0" r="28" fill="#fef08a" opacity="0.16"/>
+            <path d="M8 -16 A18 18 0 1 0 14 15 A14 14 0 1 1 8 -16 Z" fill="#fef08a"/>
+          </g>
+          <!-- Jendela kamar & tempat tidur nyaman -->
+          <g transform="translate(52, 46)">
+            <!-- Bingkai jendela -->
+            <rect x="0" y="0" width="96" height="86" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="48" y1="0" x2="48" y2="86" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="0" y1="43" x2="96" y2="43" stroke="#94a3b8" stroke-width="2.5"/>
+          </g>
+          <!-- Tempat tidur dengan bantal & selimut -->
+          <g transform="translate(178, 122)">
+            <!-- Ranjang -->
+            <rect x="0" y="28" width="166" height="14" rx="4" fill="#78350f"/>
+            <rect x="0" y="6" width="12" height="46" rx="3" fill="#451a03"/>
+            <rect x="154" y="22" width="12" height="30" rx="3" fill="#451a03"/>
+            <!-- Bantal -->
+            <rect x="18" y="16" width="38" height="14" rx="5" fill="#f8fafc"/>
+            <!-- Selimut biru lembut -->
+            <path d="M58 18 Q112 14 152 20 L152 34 L58 34 Z" fill="#3b82f6"/>
+          </g>
+          <!-- Lantai kamar -->
+          <rect y="174" width="400" height="56" fill="#0f172a"/>
+        </svg>
+      `;
+    }
+
+    function renderHelloScene() {
+      return `
+        <svg viewBox="0 0 400 230" class="w-full h-full object-cover block" role="img" aria-label="Ilustrasi siswa melambaikan tangan menyapa Hello atau Hi dengan ramah">
+          <defs>
+            <linearGradient id="bgHello" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="68%" stop-color="#f0fdf4"/>
+              <stop offset="100%" stop-color="#bbf7d0"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#bgHello)"/>
+          <!-- Latar belakang taman sekolah cerah -->
+          <circle cx="330" cy="48" r="24" fill="#fde047"/>
+          <rect y="172" width="400" height="58" fill="#4ade80"/>
+          <!-- Anak menyapa dengan tangan terangkat -->
+          <g transform="translate(152, 42)">
+            <!-- Kaki -->
+            <rect x="30" y="102" width="12" height="30" rx="4" fill="#1d4ed8"/>
+            <rect x="52" y="102" width="12" height="30" rx="4" fill="#1d4ed8"/>
+            <ellipse cx="36" cy="133" rx="9" ry="4" fill="#1e293b"/>
+            <ellipse cx="58" cy="133" rx="9" ry="4" fill="#1e293b"/>
+            <!-- Baju seragam / kaos cerah -->
+            <rect x="24" y="54" width="46" height="50" rx="10" fill="#f97316"/>
+            <!-- Lengan kiri turun -->
+            <rect x="10" y="58" width="12" height="34" rx="6" fill="#fed7aa"/>
+            <!-- Lengan kanan terangkat melambai -->
+            <g transform="translate(70, 62) rotate(-38)">
+              <rect x="0" y="-6" width="34" height="12" rx="6" fill="#fed7aa"/>
+              <circle cx="36" cy="0" r="7" fill="#fed7aa"/>
+            </g>
+            <!-- Kepala -->
+            <circle cx="47" cy="30" r="22" fill="#fed7aa" stroke="#eab308" stroke-width="1"/>
+            <!-- Rambut -->
+            <path d="M25 27 Q28 7 49 8 Q68 9 69 27 Q57 18 44 19 Q33 20 25 27 Z" fill="#1e293b"/>
+            <!-- Mata & senyum ramah -->
+            <circle cx="40" cy="31" r="2.5" fill="#0f172a"/>
+            <circle cx="54" cy="31" r="2.5" fill="#0f172a"/>
+            <path d="M40 39 Q47 46 54 39" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- Gelembung kata sapaan kecil -->
+          <g transform="translate(248, 36)">
+            <rect x="0" y="0" width="96" height="36" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <text x="48" y="23" text-anchor="middle" font-size="14" font-weight="800" fill="#0369a1">Hello / Hi!</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderMeetScene() {
+      return `
+        <svg viewBox="0 0 400 230" class="w-full h-full object-cover block" role="img" aria-label="Dua anak saling tersenyum dan berkenalan dengan ramah">
+          <defs>
+            <linearGradient id="bgMeet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="68%" stop-color="#eff6ff"/>
+              <stop offset="100%" stop-color="#dcfce7"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="230" fill="url(#bgMeet)"/>
+          <rect y="174" width="400" height="56" fill="#86efac"/>
+          <!-- Anak 1 (kiri) -->
+          <g transform="translate(92, 52)">
+            <rect x="24" y="102" width="12" height="22" rx="4" fill="#334155"/>
+            <rect x="44" y="102" width="12" height="22" rx="4" fill="#334155"/>
+            <rect x="18" y="54" width="44" height="50" rx="10" fill="#0ea5e9"/>
+            <!-- Tangan menjulur ramah -->
+            <rect x="60" y="64" width="28" height="11" rx="5.5" fill="#fed7aa"/>
+            <circle cx="40" cy="30" r="21" fill="#fed7aa"/>
+            <path d="M19 27 Q23 8 42 9 Q59 10 61 27 Q46 18 19 27 Z" fill="#451a03"/>
+            <circle cx="34" cy="31" r="2.3" fill="#0f172a"/>
+            <circle cx="47" cy="31" r="2.3" fill="#0f172a"/>
+            <path d="M34 39 Q40.5 45 47 39" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Anak 2 (kanan) -->
+          <g transform="translate(226, 52)">
+            <rect x="24" y="102" width="12" height="22" rx="4" fill="#1e3a8a"/>
+            <rect x="44" y="102" width="12" height="22" rx="4" fill="#1e3a8a"/>
+            <rect x="18" y="54" width="44" height="50" rx="10" fill="#ec4899"/>
+            <!-- Tangan menjulur ramah -->
+            <rect x="-8" y="64" width="28" height="11" rx="5.5" fill="#f5d0a9"/>
+            <circle cx="40" cy="30" r="21" fill="#f5d0a9"/>
+            <path d="M19 28 Q22 8 41 9 Q59 9 61 28 Q45 19 19 28 Z" fill="#1e293b"/>
+            <circle cx="33" cy="31" r="2.3" fill="#0f172a"/>
+            <circle cx="46" cy="31" r="2.3" fill="#0f172a"/>
+            <path d="M33 39 Q39.5 45 46 39" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <!-- Tanda hati / sapaan persahabatan di tengah atas -->
+          <path d="M200 44 C194 36 182 38 182 48 C182 56 200 66 200 66 C200 66 218 56 218 48 C218 38 206 36 200 44 Z" fill="#f43f5e"/>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       2. EFEK SUARA (WEB AUDIO API) & PENGUCAPAN BAHASA INGGRIS (SPEECH)
+       ========================================================================= */
+    const appState = {
+      soundEnabled: true,
+      stars: 0,
+      activeMode: 'match',
+      // Mode 1: Menarik Garis
+      matchItems: [],
+      matchConnections: {}, // key: leftId, value: rightId
+      selectedLeftId: null,
+      draggingState: null, // { leftId, startX, startY, currentX, currentY }
+      matchChecked: false,
+      // Mode 2: Drag & Drop
+      dragItems: [],
+      dragPlacements: {}, // key: targetId, value: greetingId
+      selectedDragGreetingId: null,
+      draggingGreetingId: null,
+      dragChecked: false
+    };
+
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!appState.soundEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', delay = 0, volume = 0.12) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (err) {
+        // Abaikan jika browser membatasi audio
+      }
+    }
+
+    function playClickSound() {
+      playTone(520, 0.08, 'sine', 0, 0.08);
+    }
+
+    function playConnectSound() {
+      playTone(587.33, 0.1, 'triangle', 0, 0.11);
+      playTone(783.99, 0.14, 'triangle', 0.08, 0.11);
+    }
+
+    function playSuccessFanfare() {
+      playTone(523.25, 0.13, 'triangle', 0, 0.13);
+      playTone(659.25, 0.13, 'triangle', 0.11, 0.13);
+      playTone(783.99, 0.15, 'triangle', 0.22, 0.13);
+      playTone(1046.5, 0.28, 'sine', 0.34, 0.15);
+    }
+
+    function playTryAgainSound() {
+      playTone(392.0, 0.14, 'sine', 0, 0.1);
+      playTone(349.23, 0.18, 'sine', 0.13, 0.1);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      renderSoundButton();
+      if (appState.soundEnabled) {
+        playConnectSound();
+        showToast('Efek suara diaktifkan!', 'info');
+      } else {
+        showToast('Efek suara dimatikan.', 'info');
+      }
+    }
+
+    function renderSoundButton() {
+      const iconWrap = document.getElementById('sound-icon-wrap');
+      const label = document.getElementById('sound-label');
+      if (appState.soundEnabled) {
+        iconWrap.innerHTML = `
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        `;
+        label.textContent = 'Suara: ON';
+      } else {
+        iconWrap.innerHTML = `
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        `;
+        label.textContent = 'Suara: OFF';
+      }
+    }
+
+    /**
+     * Mengucapkan frasa bahasa Inggris menggunakan Web Speech API jika tersedia,
+     * dengan fallback bunyi lembut bila perangkat tidak mendukung TTS.
+     */
+    function speakGreeting(text, event) {
+      if (event) event.stopPropagation();
+      playClickSound();
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.9;
+          utterance.pitch = 1.05;
+          window.speechSynthesis.speak(utterance);
+          return;
+        } catch (err) {
+          // Lanjut ke fallback
+        }
+      }
+      showToast(`Pengucapan: "${text}"`, 'info');
+    }
+
+    /* =========================================================================
+       3. NAVIGASI MODE, SKOR BINTANG & NOTIFIKASI
+       ========================================================================= */
+    function switchMode(mode) {
+      playClickSound();
+      appState.activeMode = mode;
+      const sectionMatch = document.getElementById('section-match');
+      const sectionDrag = document.getElementById('section-drag');
+      const tabMatch = document.getElementById('tab-match');
+      const tabDrag = document.getElementById('tab-drag');
+
+      if (mode === 'match') {
+        sectionMatch.classList.remove('hidden');
+        sectionDrag.classList.add('hidden');
+        tabMatch.className = 'btn-3d flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl font-kid text-base sm:text-lg font-semibold cursor-pointer bg-sky-600 text-white shadow-md';
+        tabDrag.className = 'btn-3d flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl font-kid text-base sm:text-lg font-semibold cursor-pointer bg-transparent text-slate-700 hover:bg-slate-100';
+        requestAnimationFrame(() => renderMatchLines());
+      } else {
+        sectionMatch.classList.add('hidden');
+        sectionDrag.classList.remove('hidden');
+        tabDrag.className = 'btn-3d flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl font-kid text-base sm:text-lg font-semibold cursor-pointer bg-indigo-600 text-white shadow-md';
+        tabMatch.className = 'btn-3d flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl font-kid text-base sm:text-lg font-semibold cursor-pointer bg-transparent text-slate-700 hover:bg-slate-100';
+      }
+    }
+
+    function addStars(count) {
+      if (count <= 0) return;
+      appState.stars += count;
+      document.getElementById('total-stars').textContent = appState.stars;
+      const badge = document.getElementById('star-badge');
+      badge.classList.remove('animate-pop');
+      void badge.offsetWidth;
+      badge.classList.add('animate-pop');
+    }
+
+    function showToast(message, variant = 'info') {
+      const banner = document.getElementById('toast-banner');
+      const inner = document.getElementById('toast-inner');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-text');
+
+      const styles = {
+        info: {
+          box: 'bg-sky-50 border-sky-300 text-sky-900',
+          icon: '💡'
+        },
+        success: {
+          box: 'bg-emerald-50 border-emerald-400 text-emerald-900',
+          icon: '🌟'
+        },
+        warning: {
+          box: 'bg-amber-50 border-amber-400 text-amber-900',
+          icon: '✨'
+        }
+      };
+      const chosen = styles[variant] || styles.info;
+      inner.className = `animate-pop flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base shadow-sm ${chosen.box}`;
+      icon.textContent = chosen.icon;
+      text.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+       4. MODE 1: MENARIK GARIS (TULISAN KIRI SEJAJAR DENGAN GAMBAR KANAN)
+       ========================================================================= */
+    const LINE_COLORS = ['#0284c7', '#7c3aed', '#db2777', '#ea580c', '#0d9488', '#4f46e5'];
+
+    function initMatchRound() {
+      // Ambil 4 pasangan per ronde agar baris sejajar lega, jelas, dan mudah dibaca anak kelas 3 SD
+      const chosen = shuffleArray(GREETINGS_DATA).slice(0, 4);
+      const leftOrder = chosen;
+      const rightOrder = shuffleArray(chosen);
+
+      appState.matchItems = leftOrder.map((leftItem, idx) => ({
+        rowIndex: idx,
+        left: leftItem,
+        right: rightOrder[idx],
+        color: LINE_COLORS[idx % LINE_COLORS.length]
+      }));
+
+      appState.matchConnections = {};
+      appState.selectedLeftId = null;
+      appState.draggingState = null;
+      appState.matchChecked = false;
+
+      document.getElementById('match-result-box').classList.add('hidden');
+      renderMatchBoard();
+    }
+
+    function newMatchRound() {
+      playClickSound();
+      initMatchRound();
+      showToast('Ronde baru Menarik Garis dimulai! Ayo pasangkan sapaan dengan gambarnya.', 'info');
+    }
+
+    function clearAllMatchLines() {
+      playClickSound();
+      appState.matchConnections = {};
+      appState.selectedLeftId = null;
+      appState.matchChecked = false;
+      document.getElementById('match-result-box').classList.add('hidden');
+      renderMatchBoard();
+      showToast('Semua garis penghubung sudah dihapus.', 'info');
+    }
+
+    /**
+     * Merender setiap baris secara SEJAJAR HORIZONTAL:
+     * Kolom kiri = kartu tulisan sapaan + titik tarik kanan
+     * Kolom tengah (di desktop/tablet) = ruang garis penghubung SVG
+     * Kolom kanan = titik terima kiri + kartu gambar realistis
+     * Tidak pernah menumpuk tulisan di atas gambar pada satu kartu.
+     */
+    function renderMatchBoard() {
+      const container = document.getElementById('match-rows-container');
+      container.innerHTML = '';
+
+      appState.matchItems.forEach((row) => {
+        const leftItem = row.left;
+        const rightItem = row.right;
+
+        const isSelectedLeft = appState.selectedLeftId === leftItem.id;
+        const connectedRightId = appState.matchConnections[leftItem.id];
+        const isConnectedLeft = Boolean(connectedRightId);
+
+        // Cek apakah ada garis yang mengarah ke rightItem ini
+        const incomingLeftId = Object.keys(appState.matchConnections).find(
+          (k) => appState.matchConnections[k] === rightItem.id
+        );
+        const isConnectedRight = Boolean(incomingLeftId);
+
+        // Status evaluasi jika tombol Cek Jawaban sudah ditekan
+        let leftStatusClass = 'border-sky-200 bg-sky-50/70 hover:border-sky-400';
+        let rightStatusClass = 'border-slate-200 bg-white hover:border-emerald-400';
+        let badgeHtml = '';
+
+        if (isSelectedLeft) {
+          leftStatusClass = 'border-amber-500 bg-amber-50 ring-4 ring-amber-200/80';
+        } else if (isConnectedLeft) {
+          leftStatusClass = 'border-sky-400 bg-sky-50';
+        }
+
+        if (isConnectedRight) {
+          rightStatusClass = 'border-emerald-400 bg-emerald-50/40';
+        }
+
+        if (appState.matchChecked) {
+          if (isConnectedLeft) {
+            const isRight = connectedRightId === leftItem.id;
+            leftStatusClass = isRight
+              ? 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200'
+              : 'border-rose-500 bg-rose-50 ring-2 ring-rose-200';
+            badgeHtml = isRight
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ Benar</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">✕ Coba lagi</span>`;
+          } else {
+            leftStatusClass = 'border-amber-400 bg-amber-50';
+            badgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Belum ditarik</span>`;
+          }
+        }
+
+        const rowEl = document.createElement('div');
+        rowEl.className = 'grid grid-cols-12 items-center gap-1.5 sm:gap-4 min-h-[112px] sm:min-h-[138px]';
+
+        rowEl.innerHTML = `
+          <!-- KOLOM KIRI: TULISAN SAPAAN SEJAJAR -->
+          <div class="col-span-6 sm:col-span-5 flex items-center gap-1.5 sm:gap-2">
+            <div id="match-left-card-${leftItem.id}"
+              onclick="handleLeftCardClick('${leftItem.id}')"
+              class="flex-1 min-w-0 rounded-2xl border-2 p-2.5 sm:p-4 transition cursor-pointer select-none ${leftStatusClass}">
+              <div class="flex items-start justify-between gap-1">
+                <span class="text-[11px] sm:text-xs font-bold text-slate-500">${leftItem.meaning}</span>
+                ${badgeHtml}
+              </div>
+              <div class="font-kid text-base sm:text-2xl font-bold text-slate-900 mt-0.5 break-words">
+                ${leftItem.phrase}
+              </div>
+              <div class="mt-2 flex items-center justify-between gap-1">
+                <button type="button" onclick="speakGreeting('${leftItem.phrase}', event)"
+                  class="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-sky-700 text-[11px] sm:text-xs font-bold cursor-pointer"
+                  title="Dengarkan pengucapan ${leftItem.phrase}">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <span>Dengar</span>
+                </button>
+                <span class="text-[10px] sm:text-xs font-semibold text-slate-400 hidden md:inline">
+                  ${isConnectedLeft ? 'Terhubung' : 'Tarik →'}
+                </span>
+              </div>
+            </div>
+
+            <!-- Titik Anchor Kiri untuk Menarik Garis -->
+            <button id="anchor-left-${leftItem.id}" type="button"
+              aria-label="Titik tarik garis untuk ${leftItem.phrase}"
+              onpointerdown="startLineDrag(event, '${leftItem.id}')"
+              onclick="handleLeftAnchorClick(event, '${leftItem.id}')"
+              class="touch-lock w-7 h-7 sm:w-8 sm:h-8 rounded-full border-3 border-white shadow-md flex items-center justify-center shrink-0 cursor-grab active:cursor-grabbing z-20 transition-transform hover:scale-110"
+              style="background-color: ${row.color};">
+              <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            </button>
+          </div>
+
+          <!-- RUANG TENGAH (DESKTOP/TABLET) UNTUK GARIS -->
+          <div class="hidden sm:flex sm:col-span-2 items-center justify-center h-full">
+            <div class="w-full border-t-2 border-dashed border-slate-200"></div>
+          </div>
+
+          <!-- KOLOM KANAN: GAMBAR REALISTIS SEJAJAR -->
+          <div class="col-span-6 sm:col-span-5 flex items-center gap-1.5 sm:gap-2">
+            <!-- Titik Target Kanan -->
+            <button id="anchor-right-${rightItem.id}" type="button"
+              aria-label="Titik tujuan gambar ${rightItem.phrase}"
+              data-right-id="${rightItem.id}"
+              onclick="handleRightTargetClick(event, '${rightItem.id}')"
+              class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 ${isConnectedRight ? 'border-emerald-600 bg-emerald-500 text-white' : 'border-slate-400 bg-white text-slate-500'} shadow-sm flex items-center justify-center shrink-0 cursor-pointer z-20 transition hover:scale-110">
+              <span class="w-2.5 h-2.5 rounded-full ${isConnectedRight ? 'bg-white' : 'bg-slate-400'}"></span>
+            </button>
+
+            <!-- Kartu Gambar Realistis (Hanya gambar & petunjuk waktu singkat, tanpa tumpukan teks sapaan) -->
+            <div id="match-right-card-${rightItem.id}"
+              data-right-id="${rightItem.id}"
+              onclick="handleRightTargetClick(event, '${rightItem.id}')"
+              class="flex-1 min-w-0 rounded-2xl border-2 overflow-hidden shadow-xs transition cursor-pointer select-none ${rightStatusClass}">
+              <div class="w-full h-20 sm:h-28 bg-slate-100 overflow-hidden">
+                ${rightItem.scene()}
+              </div>
+              <div class="px-2.5 py-1.5 bg-white/95 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[11px] sm:text-xs font-bold text-slate-700 truncate">
+                  ${rightItem.timeHint.split('•')[0].trim()}
+                </span>
+                <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md shrink-0">
+                  Gambar
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(rowEl);
+      });
+
+      requestAnimationFrame(() => renderMatchLines());
+    }
+
+    function handleLeftCardClick(leftId) {
+      playClickSound();
+      appState.matchChecked = false;
+      document.getElementById('match-result-box').classList.add('hidden');
+
+      if (appState.selectedLeftId === leftId) {
+        appState.selectedLeftId = null;
+      } else {
+        appState.selectedLeftId = leftId;
+        const item = GREETINGS_DATA.find((g) => g.id === leftId);
+        if (item) {
+          showToast(`Sapaan "${item.phrase}" dipilih. Sekarang klik gambar yang sesuai di sebelah kanan!`, 'info');
+        }
+      }
+      renderMatchBoard();
+    }
+
+    function handleLeftAnchorClick(event, leftId) {
+      event.stopPropagation();
+      // Jika sudah ditarik dengan pointer, klik pendek juga bisa memilih leftId
+      if (!appState.draggingState || !appState.draggingState.moved) {
+        handleLeftCardClick(leftId);
+      }
+    }
+
+    function handleRightTargetClick(event, rightId) {
+      event.stopPropagation();
+      appState.matchChecked = false;
+      document.getElementById('match-result-box').classList.add('hidden');
+
+      if (appState.selectedLeftId) {
+        connectPair(appState.selectedLeftId, rightId);
+        appState.selectedLeftId = null;
+        renderMatchBoard();
+      } else {
+        // Jika gambar sudah terhubung, klik bisa melepas sambungannya agar mudah diganti
+        const existingLeft = Object.keys(appState.matchConnections).find(
+          (k) => appState.matchConnections[k] === rightId
+        );
+        if (existingLeft) {
+          delete appState.matchConnections[existingLeft];
+          playClickSound();
+          renderMatchBoard();
+          showToast('Garis pada gambar tersebut dilepas. Silakan hubungkan ulang.', 'info');
+        } else {
+          showToast('Pilih dulu tulisan sapaan di sebelah kiri, lalu klik gambar ini!', 'info');
+        }
+      }
+    }
+
+    function connectPair(leftId, rightId) {
+      // Jika rightId sudah dipakai sapaan lain sebelumnya, lepaskan sambungan lama tersebut
+      Object.keys(appState.matchConnections).forEach((existingLeft) => {
+        if (existingLeft !== leftId && appState.matchConnections[existingLeft] === rightId) {
+          delete appState.matchConnections[existingLeft];
+        }
+      });
+
+      appState.matchConnections[leftId] = rightId;
+      playConnectSound();
+    }
+
+    /* --- Penarikan Garis Menggunakan Pointer Events (Mouse + Touch) --- */
+    function startLineDrag(event, leftId) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const wrapper = document.getElementById('match-board-wrapper');
+      const anchor = document.getElementById(`anchor-left-${leftId}`);
+      if (!wrapper || !anchor) return;
+
+      const wrapperRect = wrapper.getBoundingClientRect();
+      const anchorRect = anchor.getBoundingClientRect();
+
+      const startX = anchorRect.left + anchorRect.width / 2 - wrapperRect.left;
+      const startY = anchorRect.top + anchorRect.height / 2 - wrapperRect.top;
+
+      appState.matchChecked = false;
+      document.getElementById('match-result-box').classList.add('hidden');
+      appState.draggingState = {
+        leftId,
+        startX,
+        startY,
+        currentX: event.clientX - wrapperRect.left,
+        currentY: event.clientY - wrapperRect.top,
+        moved: false
+      };
+
+      renderMatchLines();
+    }
+
+    window.addEventListener('pointermove', (event) => {
+      if (!appState.draggingState) return;
+      const wrapper = document.getElementById('match-board-wrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const dx = x - appState.draggingState.startX;
+      const dy = y - appState.draggingState.startY;
+      if (Math.hypot(dx, dy) > 8) {
+        appState.draggingState.moved = true;
+      }
+
+      appState.draggingState.currentX = x;
+      appState.draggingState.currentY = y;
+      renderMatchLines();
+    });
+
+    window.addEventListener('pointerup', (event) => {
+      if (!appState.draggingState) return;
+      const dragInfo = appState.draggingState;
+      appState.draggingState = null;
+
+      if (dragInfo.moved) {
+        // Cari elemen target kanan di bawah posisi kursor/jari
+        const targetEl = document.elementFromPoint(event.clientX, event.clientY);
+        const rightContainer = targetEl ? targetEl.closest('[data-right-id]') : null;
+        if (rightContainer) {
+          const rightId = rightContainer.getAttribute('data-right-id');
+          connectPair(dragInfo.leftId, rightId);
+          appState.selectedLeftId = null;
+          renderMatchBoard();
+          return;
+        }
+      }
+
+      renderMatchLines();
+    });
+
+    function getElementCenterInWrapper(el, wrapperRect) {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left + r.width / 2 - wrapperRect.left,
+        y: r.top + r.height / 2 - wrapperRect.top
+      };
+    }
+
+    function renderMatchLines() {
+      const svg = document.getElementById('match-svg-layer');
+      const wrapper = document.getElementById('match-board-wrapper');
+      if (!svg || !wrapper) return;
+
+      const wrapperRect = wrapper.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${Math.max(wrapperRect.width, 1)} ${Math.max(wrapperRect.height, 1)}`);
+
+      let pathsHtml = '';
+
+      // Gambar garis yang sudah terhubung
+      appState.matchItems.forEach((row) => {
+        const leftId = row.left.id;
+        const rightId = appState.matchConnections[leftId];
+        if (!rightId) return;
+
+        const leftAnchor = document.getElementById(`anchor-left-${leftId}`);
+        const rightAnchor = document.getElementById(`anchor-right-${rightId}`);
+        const p1 = getElementCenterInWrapper(leftAnchor, wrapperRect);
+        const p2 = getElementCenterInWrapper(rightAnchor, wrapperRect);
+        if (!p1 || !p2) return;
+
+        let strokeColor = row.color;
+        if (appState.matchChecked) {
+          strokeColor = rightId === leftId ? '#16a34a' : '#e11d48';
+        }
+
+        const cpOffset = Math.max(40, Math.abs(p2.x - p1.x) * 0.42);
+        const d = `M ${p1.x} ${p1.y} C ${p1.x + cpOffset} ${p1.y}, ${p2.x - cpOffset} ${p2.y}, ${p2.x} ${p2.y}`;
+
+        pathsHtml += `
+          <path d="${d}" fill="none" stroke="#ffffff" stroke-width="7" class="connector-line" opacity="0.85"/>
+          <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="4.5" class="connector-line"/>
+        `;
+      });
+
+      // Gambar garis sementara saat sedang ditarik
+      if (appState.draggingState && appState.draggingState.moved) {
+        const { leftId, startX, startY, currentX, currentY } = appState.draggingState;
+        const row = appState.matchItems.find((r) => r.left.id === leftId);
+        const color = row ? row.color : '#0284c7';
+        const cpOffset = Math.max(35, Math.abs(currentX - startX) * 0.4);
+        const d = `M ${startX} ${startY} C ${startX + cpOffset} ${startY}, ${currentX - cpOffset} ${currentY}, ${currentX} ${currentY}`;
+        pathsHtml += `
+          <path d="${d}" fill="none" stroke="${color}" stroke-width="4" stroke-dasharray="7 5" class="connector-line"/>
+        `;
+      }
+
+      svg.innerHTML = pathsHtml;
+    }
+
+    function checkMatchAnswers() {
+      const total = appState.matchItems.length;
+      const answeredCount = Object.keys(appState.matchConnections).length;
+
+      if (answeredCount < total) {
+        playTryAgainSound();
+        showToast(`Masih ada ${total - answeredCount} sapaan yang belum ditarik garisnya. Lengkapi dulu ya!`, 'warning');
+        return;
+      }
+
+      appState.matchChecked = true;
+      let correctCount = 0;
+      const details = [];
+
+      appState.matchItems.forEach((row) => {
+        const chosenRightId = appState.matchConnections[row.left.id];
+        const isCorrect = chosenRightId === row.left.id;
+        if (isCorrect) correctCount++;
+        const chosenGreeting = GREETINGS_DATA.find((g) => g.id === chosenRightId);
+        details.push({
+          phrase: row.left.phrase,
+          meaning: row.left.meaning,
+          isCorrect,
+          chosenLabel: chosenGreeting ? chosenGreeting.timeHint.split('•')[0].trim() : '-',
+          correctLabel: row.left.timeHint.split('•')[0].trim(),
+          tip: row.left.tip
+        });
+      });
+
+      renderMatchBoard();
+
+      const earnedStars = correctCount === total ? 3 : correctCount >= 2 ? 1 : 0;
+      addStars(earnedStars);
+
+      const box = document.getElementById('match-result-box');
+      box.classList.remove('hidden');
+
+      if (correctCount === total) {
+        playSuccessFanfare();
+        box.className = 'rounded-3xl border-2 border-emerald-400 bg-emerald-50/90 p-4 sm:p-5 shadow-sm animate-pop';
+        showToast(`Hebat sekali! Semua ${total} pasangan benar (+${earnedStars} Bintang)!`, 'success');
+      } else {
+        playTryAgainSound();
+        box.className = 'rounded-3xl border-2 border-amber-300 bg-amber-50/90 p-4 sm:p-5 shadow-sm animate-pop';
+        showToast(`Kamu menjawab benar ${correctCount} dari ${total}. Ayo perbaiki garis merah!`, 'warning');
+      }
+
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-black/10">
+          <div>
+            <h3 class="font-kid text-lg sm:text-xl font-bold text-slate-800">
+              Hasil Cek Menarik Garis: ${correctCount} / ${total} Benar
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              ${correctCount === total
+                ? 'Luar biasa! Kamu sudah memahami arti dan waktu sapaan dengan sangat tepat.'
+                : 'Klik sapaan lalu klik gambar lain untuk memperbaiki garis yang belum tepat.'}
+            </p>
+          </div>
+          ${earnedStars > 0 ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-200 text-amber-900 font-extrabold text-sm self-start sm:self-center">+${earnedStars} Bintang ⭐</span>` : ''}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+          ${details.map((d) => `
+            <div class="rounded-2xl bg-white p-3 border ${d.isCorrect ? 'border-emerald-300' : 'border-rose-300'} text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2 font-bold">
+                <span class="text-slate-900">${d.phrase} <span class="font-normal text-slate-500">(${d.meaning})</span></span>
+                <span class="${d.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${d.isCorrect ? '✓ Benar' : '✕ Kurang tepat'}</span>
+              </div>
+              <p class="text-slate-600 mt-1 text-xs">${d.tip}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. MODE 2: DRAG & DROP GAMBAR
+       ========================================================================= */
+    function initDragRound() {
+      // Ambil 6 gambar realistis agar seluruh materi greetings kelas 3 SD terlatih
+      const selected = shuffleArray(GREETINGS_DATA).slice(0, 6);
+      appState.dragItems = selected;
+      appState.dragPlacements = {}; // targetId -> greetingId
+      appState.selectedDragGreetingId = null;
+      appState.draggingGreetingId = null;
+      appState.dragChecked = false;
+
+      document.getElementById('drag-result-box').classList.add('hidden');
+      renderDragBoard();
+    }
+
+    function newDragRound() {
+      playClickSound();
+      initDragRound();
+      showToast('Gambar diacak ulang! Seret kartu sapaan ke gambar yang sesuai.', 'info');
+    }
+
+    function resetDragRound() {
+      playClickSound();
+      appState.dragPlacements = {};
+      appState.selectedDragGreetingId = null;
+      appState.draggingGreetingId = null;
+      appState.dragChecked = false;
+      document.getElementById('drag-result-box').classList.add('hidden');
+      renderDragBoard();
+      showToast('Kartu sapaan dikembalikan ke bank pilihan.', 'info');
+    }
+
+    function renderDragBoard() {
+      const bankEl = document.getElementById('drag-bank-container');
+      const gridEl = document.getElementById('drag-targets-grid');
+
+      const placedGreetingIds = new Set(Object.values(appState.dragPlacements));
+      const availableGreetings = appState.dragItems.filter((item) => !placedGreetingIds.has(item.id));
+
+      // Render kartu sapaan di bank yang belum ditempatkan
+      if (availableGreetings.length === 0) {
+        bankEl.innerHTML = `
+          <div class="w-full text-center py-2 text-xs sm:text-sm font-bold text-emerald-700">
+            Semua kartu sapaan sudah ditempatkan pada gambar! Klik "Cek Jawaban ✓" untuk memeriksa.
+          </div>
+        `;
+      } else {
+        bankEl.innerHTML = '';
+        availableGreetings.forEach((item) => {
+          const isSelected = appState.selectedDragGreetingId === item.id;
+          const chip = document.createElement('div');
+          chip.setAttribute('draggable', 'true');
+          chip.setAttribute('role', 'button');
+          chip.setAttribute('tabindex', '0');
+          chip.onclick = () => handleDragChipClick(item.id);
+
+          chip.addEventListener('dragstart', (e) => {
+            appState.draggingGreetingId = item.id;
+            appState.selectedDragGreetingId = item.id;
+            e.dataTransfer.setData('text/plain', item.id);
+            e.dataTransfer.effectAllowed = 'move';
+            playClickSound();
+          });
+
+          chip.addEventListener('dragend', () => {
+            appState.draggingGreetingId = null;
+          });
+
+          chip.className = `btn-3d inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border-2 font-kid text-sm sm:text-base font-bold cursor-grab active:cursor-grabbing select-none ${
+            isSelected
+              ? 'bg-indigo-600 text-white border-indigo-700 ring-4 ring-indigo-200'
+              : 'bg-white text-slate-800 border-indigo-300 hover:border-indigo-500 hover:bg-indigo-50/70 shadow-xs'
+          }`;
+
+          chip.innerHTML = `
+            <span class="text-xs opacity-75">⠿</span>
+            <span>${item.phrase}</span>
+            <button type="button" onclick="speakGreeting('${item.phrase}', event)"
+              class="p-1 rounded-lg ${isSelected ? 'bg-white/20 text-white hover:bg-white/30' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'}"
+              title="Dengarkan ${item.phrase}" aria-label="Dengarkan ${item.phrase}">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+          `;
+
+          bankEl.appendChild(chip);
+        });
+      }
+
+      // Render kartu gambar realistis sebagai target drop
+      gridEl.innerHTML = '';
+      appState.dragItems.forEach((targetItem, idx) => {
+        const placedGreetingId = appState.dragPlacements[targetItem.id];
+        const placedGreeting = GREETINGS_DATA.find((g) => g.id === placedGreetingId);
+
+        let cardBorder = 'border-slate-200 bg-white';
+        let dropZoneStyle = 'border-dashed border-slate-300 bg-slate-50/90 hover:border-indigo-400 hover:bg-indigo-50/50';
+        let statusTag = '';
+
+        if (appState.dragChecked) {
+          if (placedGreeting) {
+            const isCorrect = placedGreeting.id === targetItem.id;
+            cardBorder = isCorrect ? 'border-emerald-500 bg-emerald-50/30' : 'border-rose-500 bg-rose-50/30';
+            dropZoneStyle = isCorrect
+              ? 'border-solid border-emerald-500 bg-emerald-100/80 text-emerald-950'
+              : 'border-solid border-rose-500 bg-rose-100/80 text-rose-950';
+            statusTag = isCorrect
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ Benar</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">✕ Belum tepat</span>`;
+          } else {
+            cardBorder = 'border-amber-400 bg-amber-50/30';
+            dropZoneStyle = 'border-dashed border-amber-400 bg-amber-50 text-amber-800';
+            statusTag = `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Kosong</span>`;
+          }
+        } else if (placedGreeting) {
+          cardBorder = 'border-indigo-300 bg-white';
+          dropZoneStyle = 'border-solid border-indigo-400 bg-indigo-50 text-indigo-950';
+        }
+
+        const card = document.createElement('div');
+        card.className = `rounded-3xl border-2 overflow-hidden shadow-xs transition flex flex-col ${cardBorder}`;
+
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+        });
+
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const droppedId = e.dataTransfer.getData('text/plain') || appState.draggingGreetingId;
+          if (droppedId) {
+            placeGreetingOnTarget(droppedId, targetItem.id);
+          }
+        });
+
+        card.innerHTML = `
+          <!-- Bagian Gambar Realistis -->
+          <div class="w-full h-36 sm:h-40 bg-slate-100 overflow-hidden relative">
+            ${targetItem.scene()}
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-xs font-extrabold backdrop-blur-xs">
+              Gambar ${idx + 1}
+            </span>
+          </div>
+
+          <!-- Bagian Informasi Konteks & Zona Drop Sapaan -->
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-slate-500">Situasi:</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-700">${targetItem.timeHint}</p>
+              </div>
+              ${statusTag}
+            </div>
+
+            <!-- Area Drop / Klik untuk Menempatkan Sapaan -->
+            <div onclick="handleDropZoneClick('${targetItem.id}')"
+              class="min-h-[54px] rounded-2xl border-2 px-3 py-2 flex items-center justify-between gap-2 cursor-pointer transition ${dropZoneStyle}">
+              ${
+                placedGreeting
+                  ? `
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="font-kid text-base sm:text-lg font-bold truncate">${placedGreeting.phrase}</span>
+                      <span class="text-xs opacity-75 hidden sm:inline">(${placedGreeting.meaning})</span>
+                    </div>
+                    <button type="button" onclick="removePlacement('${targetItem.id}', event)"
+                      class="px-2 py-1 rounded-xl bg-white/90 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold shrink-0 cursor-pointer"
+                      title="Lepas kartu sapaan ini">
+                      Lepas
+                    </button>
+                  `
+                  : `
+                    <span class="text-xs sm:text-sm font-bold opacity-80">
+                      ${appState.selectedDragGreetingId ? 'Klik di sini untuk meletakkan sapaan' : 'Seret atau klik sapaan ke sini'}
+                    </span>
+                    <span class="text-xs font-extrabold opacity-60">+</span>
+                  `
+              }
+            </div>
+          </div>
+        `;
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function handleDragChipClick(greetingId) {
+      playClickSound();
+      appState.dragChecked = false;
+      document.getElementById('drag-result-box').classList.add('hidden');
+
+      if (appState.selectedDragGreetingId === greetingId) {
+        appState.selectedDragGreetingId = null;
+      } else {
+        appState.selectedDragGreetingId = greetingId;
+        const item = GREETINGS_DATA.find((g) => g.id === greetingId);
+        if (item) {
+          showToast(`Kartu "${item.phrase}" dipilih. Klik kotak di bawah gambar yang cocok!`, 'info');
+        }
+      }
+      renderDragBoard();
+    }
+
+    function handleDropZoneClick(targetId) {
+      if (appState.selectedDragGreetingId) {
+        placeGreetingOnTarget(appState.selectedDragGreetingId, targetId);
+        appState.selectedDragGreetingId = null;
+      } else if (appState.dragPlacements[targetId]) {
+        // Jika belum ada kartu terpilih dan kotak sudah terisi, lepaskan kartu tersebut
+        removePlacement(targetId);
+      } else {
+        playClickSound();
+        showToast('Pilih atau seret kartu sapaan terlebih dahulu.', 'info');
+      }
+    }
+
+    function placeGreetingOnTarget(greetingId, targetId) {
+      appState.dragChecked = false;
+      document.getElementById('drag-result-box').classList.add('hidden');
+
+      // Jika greetingId sudah berada di target lain, pindahkan
+      Object.keys(appState.dragPlacements).forEach((existingTarget) => {
+        if (existingTarget !== targetId && appState.dragPlacements[existingTarget] === greetingId) {
+          delete appState.dragPlacements[existingTarget];
+        }
+      });
+
+      appState.dragPlacements[targetId] = greetingId;
+      appState.draggingGreetingId = null;
+      playConnectSound();
+      renderDragBoard();
+    }
+
+    function removePlacement(targetId, event) {
+      if (event) event.stopPropagation();
+      if (appState.dragPlacements[targetId]) {
+        delete appState.dragPlacements[targetId];
+        appState.dragChecked = false;
+        document.getElementById('drag-result-box').classList.add('hidden');
+        playClickSound();
+        renderDragBoard();
+      }
+    }
+
+    function checkDragAnswers() {
+      const total = appState.dragItems.length;
+      const placedCount = Object.keys(appState.dragPlacements).length;
+
+      if (placedCount < total) {
+        playTryAgainSound();
+        showToast(`Masih ada ${total - placedCount} gambar yang belum diisi kartu sapaan.`, 'warning');
+        return;
+      }
+
+      appState.dragChecked = true;
+      let correctCount = 0;
+
+      appState.dragItems.forEach((targetItem) => {
+        if (appState.dragPlacements[targetItem.id] === targetItem.id) {
+          correctCount++;
+        }
+      });
+
+      renderDragBoard();
+
+      const earnedStars = correctCount === total ? 3 : correctCount >= 3 ? 1 : 0;
+      addStars(earnedStars);
+
+      const box = document.getElementById('drag-result-box');
+      box.classList.remove('hidden');
+
+      if (correctCount === total) {
+        playSuccessFanfare();
+        box.className = 'rounded-3xl border-2 border-emerald-400 bg-emerald-50/90 p-4 sm:p-5 shadow-sm animate-pop';
+        showToast(`Sempurna! Semua ${total} gambar sesuai dengan sapaannya (+${earnedStars} Bintang)!`, 'success');
+      } else {
+        playTryAgainSound();
+        box.className = 'rounded-3xl border-2 border-amber-300 bg-amber-50/90 p-4 sm:p-5 shadow-sm animate-pop';
+        showToast(`Skor kamu ${correctCount} dari ${total} benar. Klik "Lepas" pada kartu merah untuk mencoba lagi!`, 'warning');
+      }
+
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="font-kid text-lg sm:text-xl font-bold text-slate-800">
+              Hasil Drag &amp; Drop: ${correctCount} / ${total} Benar
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              ${correctCount === total
+                ? 'Keren! Kamu sudah menguasai sapaan bahasa Inggris sesuai situasi gambar.'
+                : 'Perhatikan petunjuk waktu dan situasi pada setiap gambar lalu perbaiki jawaban yang belum tepat.'}
+            </p>
+          </div>
+          ${earnedStars > 0 ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-200 text-amber-900 font-extrabold text-sm self-start sm:self-center">+${earnedStars} Bintang ⭐</span>` : ''}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. INISIALISASI APLIKASI & RESPONSIVITAS GARIS SVG
+       ========================================================================= */
+    window.addEventListener('resize', () => {
+      if (appState.activeMode === 'match') {
+        renderMatchLines();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSoundButton();
+      initMatchRound();
+      initDragRound();
+    });
+  </script>
+</body>
+</html>
